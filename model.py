@@ -6,14 +6,14 @@ import pandas as pd
 PARTISI_DEFAULT = np.array([[.45,.30,.25,0],[.45,.30,.20,.05],[.21,.23,.06,.50],[.10,.15,.05,.70]], dtype=float)
 DEFAULTS = {
     'Tapanuli Utara': dict(Lat=2.2614, Alt=925),
-    'Banyumas': dict(Lat=-7.53, Alt=1550),
+    'Banyumas': dict(Lat=-7.53, Alt=100),
 }
 BASE = dict(tgl_tanam='2015-01-01', tinggi_angin=2, tb=10, gdd_fase=[260,510,1260,850],
-    k=.78, sla=242.613, rue=1.64, kg=.11, km=.0005, LAI_awal=.89,
-    wdaun_awal=82.73, wbatang_awal=520.11, wakar_awal=3.37, wumbi_awal=950.45,
+    k=.78, sla=242.613, rue=.82, kg=.11, km=.005, LAI_awal=.073,
+    wdaun_awal=3., wbatang_awal=30., wakar_awal=1., wumbi_awal=0.,
     partisi=PARTISI_DEFAULT.copy(), KATawal=.3245, KL=.40, TLP=.0455, Zr=600,
     runoff_frac=.4, coef_Ic=.4233, LAI_maks_Ic=3., kc_fase=[.30,.55,.80,.55],
-    U=8., alpha=3.5, reset_hujan=5., KA_umbi=65., sen_daun=0.)
+    U=8., alpha=3.5, reset_hujan=5., KA_umbi=65., sen_daun=.004)
 
 def defaults(region):
     p = BASE.copy(); p.update(DEFAULTS[region]); p['partisi'] = PARTISI_DEFAULT.copy()
