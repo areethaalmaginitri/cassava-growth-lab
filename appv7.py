@@ -131,47 +131,152 @@ div[data-testid="stTabs"] button{font-weight:700;color:#244735 !important}
   color: #f5f7ef !important;
 }
 
+/* Responsive layout safeguards: prevent tab labels and chart columns from overlapping. */
+[data-testid="stTabs"] [role="tablist"] {display:flex !important; flex-wrap:wrap !important; gap:4px 7px !important; overflow:visible !important; white-space:normal !important;}
+[data-testid="stTabs"] button[role="tab"] {flex:0 1 auto !important; min-width:max-content !important; max-width:100% !important; white-space:normal !important; height:auto !important; min-height:38px !important; line-height:1.25 !important; padding:8px 10px !important; font-size:.82rem !important;}
+[data-testid="stHorizontalBlock"] {align-items:stretch !important; gap:1rem !important;}
+[data-testid="stColumn"] {min-width:0 !important;}
+div[data-testid="stPlotlyChart"], div[data-testid="stDataFrame"] {min-width:0 !important; max-width:100% !important;}
+[data-testid="stMainBlockContainer"] {overflow-x:hidden !important;}
+@media(max-width:800px){[data-testid="stTabs"] button[role="tab"]{font-size:.76rem !important;padding:7px 8px !important;} }
 </style>''', unsafe_allow_html=True)
 
 # ---------- Halaman pembuka ----------
 if not st.session_state.get('intro_completed', False):
     st.markdown("""
     <style>
-    .stApp, [data-testid="stAppViewContainer"] {background: radial-gradient(circle at 78% 15%, rgba(172,194,135,.25), transparent 30%), linear-gradient(135deg,#102c23,#1e4935 55%,#10271f) !important;}
-    [data-testid="stMainBlockContainer"] {max-width: 1120px; padding-top: 5vh;}
-    .intro-shell {background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.23);border-radius:26px;padding:34px 38px;backdrop-filter:blur(16px);box-shadow:0 18px 55px rgba(0,0,0,.22);color:#fff;}
-    .intro-kicker {letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:800;color:#dfd09a;}
-    .intro-title {font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;font-weight:850;color:#fff;margin:.45rem 0 1rem;}
-    .intro-sub {font-size:1.08rem;line-height:1.7;color:#ffffff !important;max-width:850px;}
-    .intro-sub, .intro-sub * {color:#ffffff !important;}
-    div[data-testid="stButton"] button[kind="primary"], div[data-testid="stButton"] button[kind="primary"] * {color:#ffffff !important;}
-    .intro-card {background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:17px 18px;height:100%;}
-    .intro-card h4 {color:#f2e5b5;margin:0 0 8px;font-size:1rem;}
-    .intro-card p {color:#f4f6f0;margin:0;line-height:1.55;font-size:.92rem;}
-    .intro-foot {color:#e1e9df;font-size:.9rem;margin-top:18px;}
+    .stApp, [data-testid="stAppViewContainer"] {
+      background: radial-gradient(circle at 80% 8%, #dcebc9 0, transparent 30%),
+                  linear-gradient(135deg,#0e3024,#1c4b35 58%,#10291f) !important;
+    }
+    [data-testid="stMainBlockContainer"] {max-width: 1180px; padding-top: 3vh; padding-bottom: 4vh;}
+    .intro-hero {
+      position:relative; overflow:hidden; border-radius:28px; padding:40px 42px 34px;
+      min-height:350px; display:flex; flex-direction:column; justify-content:center;
+      color:#fff; background:linear-gradient(108deg,rgba(8,37,26,.99) 0%,rgba(16,62,41,.96) 47%,rgba(21,69,44,.48) 100%);
+      border:1px solid rgba(255,255,255,.22); box-shadow:0 24px 64px rgba(0,0,0,.27);
+    }
+    .intro-hero:before {content:"FIELD NOTES  /  CASSAVA MODEL";position:absolute;right:28px;top:22px;color:rgba(245,239,207,.72);font-size:.62rem;font-weight:800;letter-spacing:.18em;z-index:2;}
+    .intro-hero:after {content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 12%,rgba(222,201,126,.24),transparent 32%);pointer-events:none;}
+    .intro-kicker {letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:#e6d59b;}
+    .intro-title {font-family:Manrope,sans-serif;font-size:clamp(2.0rem,4.2vw,3.45rem);line-height:1.08;font-weight:850;color:#fff;margin:.55rem 0 .8rem;max-width:53%;position:relative;z-index:2;text-shadow:0 3px 18px rgba(0,0,0,.18);}
+    .intro-sub {font-size:.98rem;line-height:1.65;color:#f4f7ef !important;max-width:52%;position:relative;z-index:2;}
+    .intro-sub,.intro-sub * {color:#f4f7ef !important;}
+    .intro-visual {position:absolute;right:0;bottom:0;width:46%;height:100%;opacity:.88;pointer-events:none;z-index:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.12));}
+    .intro-pillrow {display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:2;}
+    .intro-pill {padding:8px 13px;border-radius:999px;background:rgba(245,248,230,.13);border:1px solid rgba(255,255,255,.24);font-size:.78rem;font-weight:700;color:#fff;}
+    .intro-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;}
+    .intro-card {background:rgba(255,255,255,.095);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:18px 19px;height:100%;backdrop-filter:blur(10px);}
+    .intro-card h4 {color:#f1dfa6;margin:0 0 8px;font-size:1rem;}
+    .intro-card p {color:#f2f5ed;margin:0;line-height:1.58;font-size:.9rem;}
+    .intro-footer {color:#dce8d9;font-size:.82rem;text-align:center;margin-top:18px;}
+    .intro-section-kicker {color:#e4d39a;text-transform:uppercase;letter-spacing:.15em;font-size:.68rem;font-weight:800;margin:28px 0 7px;}
+    .intro-section-title {color:#fff;font-family:Manrope,sans-serif;font-size:1.45rem;font-weight:800;margin:0 0 12px;}
+    .intro-process {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;}
+    .intro-step {position:relative;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:16px;padding:17px 16px;min-height:142px;}
+    .intro-step-no {display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:50%;background:#d9c27d;color:#183d30;font-weight:900;font-size:.8rem;margin-bottom:10px;}
+    .intro-step h4 {color:#f2dfa5;font-size:.94rem;margin:0 0 6px;}
+    .intro-step p {color:#e7eee4;font-size:.82rem;line-height:1.5;margin:0;}
+    .intro-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;}
+    .intro-fact {background:linear-gradient(135deg,rgba(221,207,150,.18),rgba(255,255,255,.07));border:1px solid rgba(232,222,181,.25);border-radius:15px;padding:14px 16px;text-align:center;}
+    .intro-fact strong {display:block;color:#f3dfa1;font-family:Manrope,sans-serif;font-size:1.45rem;font-weight:850;}
+    .intro-fact span {color:#e6eee2;font-size:.78rem;}
+    .intro-quote {margin-top:16px;padding:17px 20px;border-left:4px solid #d8bf75;border-radius:0 14px 14px 0;background:rgba(255,255,255,.075);color:#edf2e8;font-size:.91rem;line-height:1.6;}
+    .research-kicker {color:#e4d39a;text-transform:uppercase;letter-spacing:.15em;font-size:.68rem;font-weight:800;margin:30px 0 7px;}
+    .research-title {color:#fff;font-family:Manrope,sans-serif;font-size:1.45rem;font-weight:800;margin:0 0 12px;}
+    .research-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:12px;}
+    .research-card {background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:19px 20px;min-height:150px;}
+    .research-card .tag {display:inline-block;color:#f0dfa6;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+    .research-card h4 {color:#fff;font-size:1rem;margin:0 0 7px;}
+    .research-card p {color:#e6eee4;font-size:.86rem;line-height:1.6;margin:0;}
+    .research-callout {margin-top:14px;padding:14px 17px;border:1px solid rgba(223,207,151,.27);background:rgba(15,44,31,.55);border-radius:14px;color:#e7eee4;font-size:.82rem;line-height:1.55;}
+    .research-callout b {color:#f0dfa6;}
+    div[data-testid="stButton"] button[kind="primary"], div[data-testid="stButton"] button[kind="primary"] * {color:#fff !important;}
+    @media(max-width:800px){.intro-visual{opacity:.18;width:82%;}.intro-title,.intro-sub{max-width:100%;}.intro-grid,.intro-process,.research-grid{grid-template-columns:1fr 1fr;}.intro-facts{grid-template-columns:1fr 1fr 1fr;}.intro-hero{padding:30px 25px;min-height:320px;}}
+    @media(max-width:520px){.intro-grid,.intro-process,.research-grid{grid-template-columns:1fr;}.intro-facts{grid-template-columns:1fr;}.intro-hero{padding:27px 19px;min-height:360px;}.intro-title{font-size:2rem;}.intro-visual{width:100%;opacity:.13;}.intro-hero:before{right:17px;top:15px;font-size:.52rem;}}
     </style>
-    <div class="intro-shell">
+    <section class="intro-hero">
       <div class="intro-kicker">Applied agrometeorology · Crop modelling · MSP 2026</div>
-      <div class="intro-title">Simulasi Pertumbuhan Singkong</div>
-      <p class="intro-sub">Dashboard ini dikembangkan untuk mempelajari dan menyimulasikan pertumbuhan serta perkembangan tanaman singkong (<i>Manihot esculenta</i>) berdasarkan kondisi meteorologi harian. Model mengintegrasikan perkembangan termal (GDD), pertumbuhan biomassa, neraca air, dan estimasi produktivitas umbi.</p>
-      <div class="intro-foot"><b>Kelompok 2 MSP 2026</b> · Proyek pemodelan pertanian singkong</div>
+      <div class="intro-title">Cassava Growth Lab</div>
+      <p class="intro-sub"><b>Simulasi Pertumbuhan Tanaman Singkong (<i>Manihot esculenta</i>)</b><br>
+      Dashboard interaktif dari proyek PBL Model Simulasi Pertanian Kelompok 2. Model menghubungkan kondisi meteorologi dengan perkembangan termal (GDD), pembentukan biomassa, dinamika air tanah, dan produktivitas umbi. Data iklim mencakup 2009–2018; analisis simulasi utama berfokus pada 2016–2018.</p>
+      <div class="intro-pillrow">
+        <span class="intro-pill">🌱 Model pertumbuhan</span>
+        <span class="intro-pill">☀️ Respons iklim</span>
+        <span class="intro-pill">📊 Analisis produktivitas</span>
+      </div>
+      <svg class="intro-visual" viewBox="0 0 620 390" preserveAspectRatio="xMidYMid slice" aria-label="Ilustrasi lahan singkong hijau">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d7b0" stop-opacity=".15"/><stop offset="1" stop-color="#e4c879" stop-opacity=".22"/></linearGradient>
+          <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b713f"/><stop offset="1" stop-color="#4b3925"/></linearGradient>
+        </defs>
+        <rect width="620" height="390" fill="url(#sky)"/>
+        <path d="M0 220 Q130 145 260 210 T620 180 L620 390 L0 390Z" fill="#527d45" opacity=".55"/>
+        <path d="M0 255 Q150 190 300 245 T620 220 L620 390 L0 390Z" fill="#315e39" opacity=".8"/>
+        <path d="M0 300 Q160 250 310 292 T620 275 L620 390 L0 390Z" fill="url(#soil)"/>
+        <g opacity=".92" stroke="#173d2b" stroke-width="5" stroke-linecap="round" fill="none">
+          <path d="M430 300 Q430 230 438 160"/><path d="M525 315 Q520 260 515 205"/><path d="M330 310 Q335 265 340 225"/>
+        </g>
+        <g fill="#75a94d" stroke="#315f37" stroke-width="2">
+          <path d="M438 166 Q360 90 330 120 Q355 174 438 166Z"/><path d="M438 166 Q390 65 420 42 Q459 91 438 166Z"/>
+          <path d="M438 166 Q488 72 520 94 Q505 148 438 166Z"/><path d="M438 166 Q535 133 554 165 Q510 200 438 166Z"/>
+          <path d="M438 166 Q410 210 376 205 Q381 169 438 166Z"/>
+          <path d="M515 210 Q455 150 440 176 Q462 222 515 210Z"/><path d="M515 210 Q505 133 535 125 Q557 169 515 210Z"/>
+          <path d="M515 210 Q578 164 597 194 Q565 227 515 210Z"/>
+          <path d="M340 225 Q290 173 270 194 Q289 238 340 225Z"/><path d="M340 225 Q330 166 354 154 Q377 190 340 225Z"/>
+          <path d="M340 225 Q395 198 408 222 Q378 248 340 225Z"/>
+        </g>
+        <g stroke="#d7b875" stroke-width="5" fill="none" stroke-linecap="round" opacity=".95">
+          <path d="M430 299 Q405 330 395 374"/><path d="M432 300 Q450 335 462 378"/><path d="M430 300 Q430 340 430 385"/>
+          <path d="M520 315 Q493 346 486 382"/><path d="M520 315 Q543 346 560 383"/>
+        </g>
+        <g fill="#c69a52" stroke="#704d2c" stroke-width="2"><ellipse cx="400" cy="365" rx="10" ry="24" transform="rotate(18 400 365)"/><ellipse cx="459" cy="365" rx="11" ry="25" transform="rotate(-18 459 365)"/><ellipse cx="430" cy="374" rx="12" ry="26"/></g>
+      </svg>
+    </section>
+    <div class="intro-grid">
+      <div class="intro-card"><h4>Wilayah kajian</h4><p><b>Tapanuli Utara, Sumatera Utara</b> dan <b>Banyumas, Jawa Tengah</b> dipilih karena memiliki karakteristik topografi dan meteorologi yang berbeda. Perbedaan suhu, hujan, radiasi, dan kondisi lingkungan dapat memengaruhi respons tanaman.</p></div>
+      <div class="intro-card"><h4>Tujuan dan metode</h4><p>Menganalisis serta membandingkan pertumbuhan, perkembangan, neraca air, dan produktivitas singkong. Model terdiri atas submodel pertumbuhan, perkembangan berbasis GDD, dan neraca air; performanya dievaluasi melalui kalibrasi dan validasi.</p></div>
+      <div class="intro-card"><h4>Cara menggunakan</h4><p>Pilih wilayah, tanggal tanam, data iklim, dan parameter simulasi pada panel. Jalankan model, lalu jelajahi tab hasil. Setiap grafik, indikator, dan tabel dilengkapi penjelasan cara membacanya.</p></div>
     </div>
+    <div class="intro-section-kicker">Dari data cuaca menjadi gambaran hasil tanaman</div>
+    <div class="intro-section-title">Bagaimana model bekerja?</div>
+    <div class="intro-process">
+      <div class="intro-step"><span class="intro-step-no">01</span><h4>Input meteorologi</h4><p>Suhu, curah hujan, radiasi, kelembapan, dan angin menjadi masukan harian model.</p></div>
+      <div class="intro-step"><span class="intro-step-no">02</span><h4>Perkembangan GDD</h4><p>Akumulasi panas efektif digunakan untuk menggambarkan perkembangan fase tanaman.</p></div>
+      <div class="intro-step"><span class="intro-step-no">03</span><h4>Pertumbuhan & air</h4><p>Model menghitung pembentukan biomassa, alokasi organ, serta dinamika air tanah.</p></div>
+      <div class="intro-step"><span class="intro-step-no">04</span><h4>Produktivitas</h4><p>Hasil simulasi merangkum biomassa, perkembangan umbi, dan indikator produktivitas.</p></div>
+    </div>
+    <div class="intro-facts">
+      <div class="intro-fact"><strong>2</strong><span>Wilayah kajian</span></div>
+      <div class="intro-fact"><strong>3</strong><span>Komponen utama model</span></div>
+      <div class="intro-fact"><strong>2016–2018</strong><span>Periode fokus analisis</span></div>
+    </div>
+    <div class="intro-quote"><b>Mengapa pemodelan singkong?</b><br>Perubahan kondisi meteorologi dapat memengaruhi proses fisiologis tanaman, ketersediaan air, pembentukan biomassa, hingga perkembangan umbi. Simulasi membantu menelusuri hubungan tersebut secara terintegrasi dan membandingkan respons tanaman pada dua wilayah kajian.</div>
+    <div class="research-kicker">Gambaran penelitian</div>
+    <div class="research-title">Dari pertanyaan ilmiah menuju simulasi tanaman</div>
+    <div class="research-grid">
+      <article class="research-card"><span class="tag">01 · Pertanyaan penelitian</span><h4>Bagaimana iklim membentuk respons tanaman?</h4><p>Bagaimana variasi suhu, curah hujan, dan radiasi berkaitan dengan perkembangan fase, pembentukan biomassa, ketersediaan air, serta hasil umbi singkong pada dua wilayah kajian?</p></article>
+      <article class="research-card"><span class="tag">02 · Tujuan penelitian</span><h4>Membandingkan dinamika pertumbuhan</h4><p>Model digunakan untuk mengeksplorasi dan membandingkan pertumbuhan serta produktivitas singkong di Tapanuli Utara dan Banyumas melalui komponen perkembangan termal, pertumbuhan tanaman, dan neraca air.</p></article>
+      <article class="research-card"><span class="tag">03 · Ruang lingkup</span><h4>Data, wilayah, dan periode</h4><p>Kajian menggunakan data iklim harian untuk dua wilayah. Data iklim tersedia pada periode 2009–2018, sedangkan simulasi utama diarahkan pada periode 2016–2018 sesuai cakupan analisis laporan.</p></article>
+      <article class="research-card"><span class="tag">04 · Evaluasi model</span><h4>Kalibrasi dan validasi</h4><p>Kinerja model dievaluasi dengan membandingkan keluaran simulasi terhadap data produktivitas yang tersedia. Hasil evaluasi membantu melihat kesesuaian model dan bagian yang masih memiliki keterbatasan.</p></article>
+    </div>
+    <div class="research-callout"><b>Catatan interpretasi:</b> nilai yang ditampilkan merupakan keluaran simulasi berdasarkan data masukan dan parameter yang dipilih. Hasilnya perlu dibaca sesuai asumsi serta keterbatasan model, dan tidak otomatis menggantikan pengukuran langsung di lapangan.</div>
+    <div class="intro-footer">Kelompok 2 · Model Simulasi Pertanian 2026 · Departemen Geofisika dan Meteorologi, IPB University<br>Fokus simulasi 2016–2018 · Kalibrasi dan validasi mengikuti ketersediaan data pada laporan</div>
     """, unsafe_allow_html=True)
-    st.write('')
-    c1,c2 = st.columns(2)
-    with c1:
-        st.markdown("""<div class="intro-card"><h4>Wilayah kajian</h4><p><b>Tapanuli Utara</b> dan <b>Banyumas</b> digunakan sebagai wilayah contoh untuk melihat bagaimana perbedaan kondisi iklim dan lokasi memengaruhi simulasi pertumbuhan serta produktivitas singkong.</p></div>""", unsafe_allow_html=True)
-    with c2:
-        st.markdown("""<div class="intro-card"><h4>Tujuan tugas</h4><p>Membangun model simulasi pertumbuhan singkong, mengevaluasi hasilnya melalui kalibrasi dan validasi produktivitas, serta menyediakan dashboard interaktif yang dapat digunakan untuk mengeksplorasi wilayah lain.</p></div>""", unsafe_allow_html=True)
-    st.write('')
-    st.markdown("""<div class="intro-card"><h4>Terima kasih</h4><p>Terima kasih kepada dosen pengampu, asisten praktikum, dan seluruh pihak yang telah memberikan arahan, masukan, serta dukungan selama proses pengembangan model dan dashboard ini.</p></div>""", unsafe_allow_html=True)
-    st.write('')
+    st.write("")
     left,mid,right = st.columns([1,2,1])
     with mid:
         if st.button('🌱  Mulai Simulasi', type='primary', use_container_width=True, key='enter_dashboard'):
             st.session_state['intro_completed'] = True
             st.rerun()
     st.stop()
+
+# Tombol navigasi untuk kembali ke halaman pembuka tanpa membuat deployment baru.
+nav_left, nav_right = st.columns([5, 1])
+with nav_right:
+    if st.button('← Halaman awal', key='back_to_intro', use_container_width=True):
+        st.session_state['intro_completed'] = False
+        st.rerun()
 
 # ---------- Helpers ----------
 def summary(df):
@@ -578,8 +683,16 @@ def num(key, label, step=1., min_value=None, max_value=None, fmt='%.4f', contain
     return target.number_input(**kwargs)
 
 with st.sidebar.expander('Kalender & lokasi', expanded=True) as calendar_panel:
-    default_plant = pd.Timestamp(p0['tgl_tanam']).date()
-    p0['tgl_tanam'] = calendar_panel.date_input('Tanggal tanam', value=default_plant, key=f'{region}_tgl_tanam')
+    # Tanggal awal setiap wilayah adalah 1 Januari 2016. Nilai session_state
+    # menjaga pilihan pengguna setelah tanggal diubah selama sesi aplikasi.
+    plant_date_key = f'{region}_tgl_tanam'
+    if plant_date_key not in st.session_state:
+        st.session_state[plant_date_key] = pd.Timestamp('2016-01-01').date()
+    p0['tgl_tanam'] = calendar_panel.date_input(
+        'Tanggal tanam',
+        key=plant_date_key,
+        help='Tanggal awal otomatis 1 Januari 2016. Kamu tetap bisa mengubahnya sesuai kebutuhan simulasi.'
+    )
     p0['Lat'] = num('Lat','Lintang (°)',.1,-90,90,'%.4f',calendar_panel)
     p0['Alt'] = num('Alt','Elevasi (m)',10,-400,4999,'%.1f',calendar_panel)
     p0['tinggi_angin'] = num('tinggi_angin','Tinggi ukur angin (m)',.1,.21,24.9,'%.2f',calendar_panel)
@@ -661,9 +774,38 @@ for start in [0,4]:
         col.markdown(f'<div class="kpi"><div class="kpi-label">{item[0]}</div><div class="kpi-value">{item[1]}</div><div class="kpi-sub">{item[2]}</div></div>',unsafe_allow_html=True)
 st.caption(f"Wilayah: {region} · Data: {weather_source} · Periode simulasi: {res.Tanggal.min():%d %b %Y}–{res.Tanggal.max():%d %b %Y} · {len(res):,} hari")
 
+with st.expander('📖 Konteks penelitian dari laporan PBL', expanded=False):
+    st.markdown("""
+    **Latar belakang.** Singkong merupakan komoditas pangan tropis yang pertumbuhan dan hasil umbinya dipengaruhi oleh interaksi kondisi meteorologi, air tanah, karakteristik tanah, dan proses fisiologis tanaman. Model simulasi digunakan untuk menggambarkan hubungan tersebut secara terintegrasi.
+
+    **Tujuan.** (1) Mengidentifikasi karakteristik meteorologi Banyumas dan Tapanuli Utara; (2) menganalisis perkembangan, pertumbuhan, neraca air, dan produktivitas singkong; serta (3) membandingkan respons simulasi kedua wilayah.
+
+    **Data dan cakupan waktu.** Laporan menggunakan data meteorologi harian NASA POWER untuk 2009–2018. Analisis simulasi utama membahas 2016–2018, sedangkan data produktivitas BPS digunakan untuk kalibrasi dan validasi pada tahun yang tersedia.
+
+    **Struktur model.** Submodel pertumbuhan menghitung intersepsi radiasi, fotosintesis, respirasi, dan alokasi biomassa ke daun, batang, akar, serta umbi. Submodel perkembangan menggunakan akumulasi growing degree days (GDD) untuk menentukan fase tanaman. Submodel neraca air menghitung pemasukan, simpanan, dan kehilangan air tanah melalui hujan, intersepsi, limpasan, perkolasi, evaporasi, dan transpirasi.
+
+    **Catatan interpretasi.** Semua keluaran dashboard merupakan hasil simulasi berbasis parameter dan data masukan, bukan pengukuran langsung di lapangan. Perbedaan hasil antarlokasi tidak boleh dianggap hanya disebabkan iklim apabila faktor varietas, kesuburan tanah, hama, dan pengelolaan belum direpresentasikan secara eksplisit.
+    """)
+
+
+with st.expander("ℹ️ Penjelasan indikator ringkasan", expanded=False):
+    st.markdown("""
+    - **Umbi basah (ton/ha):** bobot umbi segar per hektar, termasuk kandungan air sesuai nilai kadar air umbi yang dipilih.
+    - **Umbi kering (ton BK/ha):** bobot umbi setelah dinyatakan sebagai bahan kering; lebih tepat untuk membandingkan akumulasi bahan kering.
+    - **Umur panen (HST):** jumlah hari setelah tanam hingga model mencapai ambang GDD total.
+    - **Tanggal panen:** tanggal ketika ambang GDD total tercapai pada simulasi.
+    - **Biomassa total (ton BK/ha):** akumulasi bahan kering seluruh organ tanaman pada akhir simulasi.
+    - **Indeks panen:** proporsi biomassa total yang dialokasikan ke umbi.
+    - **LAI maksimum:** nilai tertinggi indeks luas daun selama simulasi; menggambarkan perkembangan kanopi, bukan hasil panen secara langsung.
+    """)
+
+
 # ---------- Main navigation ----------
 tabs=st.tabs(['Ringkasan','Fenologi & prediksi fase','Pertumbuhan','Neraca air','Produktivitas','Bandingkan skenario','Analisis sensitivitas','Data harian','Catatan parameter','Kalibrasi dan Validasi'])
 with tabs[0]:
+    with st.expander("ℹ️ Cara membaca hasil ringkasan", expanded=True):
+        st.markdown("Grafik GDD menunjukkan akumulasi panas yang digunakan model untuk menentukan perpindahan fase. Grafik biomassa memperlihatkan perubahan bahan kering daun, batang, akar, dan umbi sepanjang waktu. Grafik KAT menunjukkan dinamika kadar air tanah; perubahan nilainya perlu dibaca bersama curah hujan, evapotranspirasi, dan WDF.")
+
     st.markdown('<div class="section-title">Lintasan simulasi tanaman</div>',unsafe_allow_html=True)
     st.plotly_chart(px.area(res,x='Tanggal',y='GDD_kumul',color='Fase',title='Akumulasi GDD dan fase tanaman'), use_container_width=True, key="cassava_plot_01")
     a,b=st.columns(2)
@@ -672,6 +814,9 @@ with tabs[0]:
     st.markdown('<div class="note">Hasil merupakan keluaran simulasi, bukan pengukuran lapangan. Produktivitas perlu ditafsirkan dengan memperhatikan asumsi parameter dan validasi terhadap observasi.</div>',unsafe_allow_html=True)
 
 with tabs[1]:
+    with st.expander("ℹ️ Cara membaca fenologi dan prediksi fase", expanded=True):
+        st.markdown("**GDD harian** adalah tambahan panas efektif setiap hari, sedangkan **GDD kumulatif** merupakan akumulasinya sejak tanam. Garis suhu membandingkan Tmax, Tmin, dan suhu rata-rata; grafik Kc menunjukkan koefisien tanaman yang berubah mengikuti fase. Tabel fase merangkum waktu dan status fase. Proyeksi setelah tanggal acuan memakai data iklim historis yang masih tersedia, lalu rerata GDD beberapa hari terakhir bila data habis—bukan prakiraan cuaca operasional.")
+
     st.markdown('<div class="section-title">Perkembangan termal tanaman</div>',unsafe_allow_html=True)
     c1,c2=st.columns(2)
     c1.plotly_chart(px.line(res,x='Tanggal',y='GDD_hari',title='GDD harian (°C.hari)'), use_container_width=True, key="cassava_plot_04")
@@ -707,6 +852,9 @@ with tabs[1]:
     except Exception as exc: st.warning(f'Prediksi fase belum dapat dihitung: {exc}')
 
 with tabs[2]:
+    with st.expander("ℹ️ Cara membaca pertumbuhan dan biomassa", expanded=True):
+        st.markdown("Grafik biomassa organ menunjukkan akumulasi bahan kering pada daun, batang, akar, dan umbi. **LAI** menggambarkan luas daun relatif terhadap luas tanah. **Bp** adalah biomassa potensial, **Ba** biomassa aktual setelah faktor cekaman air (WDF), sedangkan **Rg** dan **Rm** menunjukkan respirasi pertumbuhan dan pemeliharaan. Diagram partisi memperlihatkan proporsi biomassa baru yang dialokasikan ke tiap organ pada setiap fase; jumlah proporsi per fase seharusnya 1.")
+
     st.markdown('<div class="section-title">Pertumbuhan dan akumulasi biomassa</div>',unsafe_allow_html=True)
     a,b=st.columns(2)
     a.plotly_chart(px.area(res,x='Tanggal',y=ORGANS,title='Biomassa organ (g BK/m²)'), use_container_width=True, key="cassava_plot_09")
@@ -718,6 +866,9 @@ with tabs[2]:
     st.caption('Bp = biomassa potensial; Ba = biomassa aktual setelah faktor cekaman air (WDF); Rg = respirasi pertumbuhan; Rm = respirasi pemeliharaan.')
 
 with tabs[3]:
+    with st.expander("ℹ️ Cara membaca neraca air", expanded=True):
+        st.markdown("**KAT** menggambarkan kadar air tanah. **ETc** adalah evapotranspirasi tanaman acuan-terkoreksi Kc, sedangkan komponen evaporasi dan transpirasi memperlihatkan bagian kehilangan air dari tanah dan tanaman. Grafik hujan dan aliran menunjukkan pembagian curah hujan menjadi intersepsi, limpasan, infiltrasi, dan perkolasi. **WDF** merupakan faktor pembatas akibat kekurangan air: nilai yang lebih rendah menunjukkan cekaman air lebih kuat. Residu neraca air idealnya mendekati nol.")
+
     st.markdown('<div class="section-title">Dinamika air tanah dan evapotranspirasi</div>',unsafe_allow_html=True)
     a,b=st.columns(2)
     a.plotly_chart(px.line(res,x='Tanggal',y='KAT',title='Kadar air tanah (m³/m³)'), use_container_width=True, key="cassava_plot_13")
@@ -729,6 +880,9 @@ with tabs[3]:
     st.caption('Simpanan air tanah dihitung dari KAT awal dan kedalaman akar. WDF membatasi transpirasi aktual dan biomassa aktual.')
 
 with tabs[4]:
+    with st.expander("ℹ️ Cara membaca produktivitas", expanded=True):
+        st.markdown("Grafik produktivitas organ menunjukkan akumulasi hasil bahan kering daun, batang, akar, dan umbi. Umbi basah dikonversi dari umbi kering menggunakan kadar air umbi yang dipilih. Indeks panen menunjukkan proporsi biomassa yang berada pada umbi. **WUE** (water use efficiency) membandingkan pertambahan biomassa dengan air yang digunakan melalui ETa; interpretasikan bersama kondisi air dan periode simulasi.")
+
     st.markdown('<div class="section-title">Produktivitas dan efisiensi penggunaan air</div>',unsafe_allow_html=True)
     a,b=st.columns(2)
     a.plotly_chart(px.line(res,x='Tanggal',y=['ProdDaun_tonBK_ha','ProdBatang_tonBK_ha','ProdAkar_tonBK_ha','ProdUmbi_tonBK_ha'],title='Produktivitas organ (ton BK/ha)'), use_container_width=True, key="cassava_plot_17")
@@ -739,6 +893,9 @@ with tabs[4]:
     st.caption('Umbi basah dihitung dari bobot kering dan kadar air umbi yang diasumsikan. WUE harian = kenaikan biomassa total / ETa harian.')
 
 with tabs[5]:
+    with st.expander("ℹ️ Cara membaca perbandingan skenario", expanded=True):
+        st.markdown("Skenario menyimpan kombinasi parameter dan hasil simulasi pada sesi aplikasi saat ini. Grafik membandingkan lintasan biomassa total antarskenario, sedangkan tabel merangkum umur/tanggal panen, hasil umbi basah-kering, biomassa total, indeks panen, dan LAI maksimum. Perbandingan lebih adil jika sumber data iklim, tanggal tanam, serta asumsi wilayah dibuat setara. Skenario tersimpan hanya selama sesi aplikasi berlangsung.")
+
     st.markdown('<div class="section-title">Bandingkan hasil antar skenario</div>',unsafe_allow_html=True)
     sc1,sc2=st.columns([3,1])
     scenario_name=sc1.text_input('Nama skenario saat ini',value=f'{region} · skenario {len(st.session_state.get("scenarios",[]))+1}',key='scenario_name')
@@ -768,6 +925,9 @@ with tabs[5]:
     else: st.info('Belum ada skenario tersimpan. Ubah parameter di panel kiri, lalu simpan hasil untuk membandingkannya dengan skenario lain.')
 
 with tabs[6]:
+    with st.expander("ℹ️ Cara membaca analisis sensitivitas", expanded=True):
+        st.markdown("Metode **one-at-a-time** mengubah satu parameter sementara parameter lain dipertahankan. Grafik peringkat menunjukkan parameter dengan indeks sensitivitas terbesar untuk keluaran yang dipilih; grafik respons menunjukkan arah dan besarnya perubahan keluaran. Indeks absolut sekitar 1 berarti perubahan keluaran persentasenya sebanding dengan perubahan parameter; nilai lebih kecil menunjukkan respons relatif lebih lemah. Kategori tinggi/sedang/rendah hanya panduan, dan metode ini tidak menangkap interaksi antarparameter.")
+
     st.markdown('<div class="section-title">Uji sensitivitas parameter model</div>',unsafe_allow_html=True)
     st.write('Metode *one-at-a-time*: satu parameter diubah per simulasi, sedangkan parameter lain dipertahankan. Analisis ini menguji kestabilan model, bukan mencari parameter yang paling cocok dengan data observasi.')
     obs_text=st.text_input('Produktivitas observasi (ton umbi basah/ha), opsional; pisahkan dengan koma',value='',key='obs_bps')
@@ -837,6 +997,9 @@ with tabs[6]:
     else: st.info('Masukkan kadar air antara 0 dan 95%.')
 
 with tabs[7]:
+    with st.expander("ℹ️ Cara membaca tabel data harian", expanded=True):
+        st.markdown("Setiap baris mewakili satu hari simulasi. Kolom tanggal dan HST menunjukkan waktu, kolom iklim menggambarkan kondisi masukan, sedangkan kolom GDD, biomassa, KAT, evapotranspirasi, dan produktivitas merupakan keluaran proses model. Pengaturan **setiap N hari** hanya mengatur baris yang ditampilkan; file CSV unduhan tetap berisi seluruh hasil harian. Jumlah nilai diimputasi memberi informasi berapa nilai masukan yang diisi karena data kosong.")
+
     st.markdown('<div class="section-title">Tabel keluaran harian</div>',unsafe_allow_html=True)
     step=st.number_input('Tampilkan setiap N hari',min_value=1,max_value=100,value=1,key='daily_step')
     selected=res.iloc[::int(step)].copy()
@@ -858,6 +1021,9 @@ with tabs[7]:
     st.caption(f'Jumlah nilai yang diimputasi pada periode simulasi: {n_imputed}. Nilai suhu/RH/radiasi/angin kosong diisi rerata kolom; curah hujan kosong diisi nol, mengikuti app.R.')
 
 with tabs[8]:
+    with st.expander("ℹ️ Cara membaca dokumentasi parameter dan persamaan", expanded=True):
+        st.markdown("Tabel memuat nilai awal, satuan, dan status/asumsi parameter yang dipakai model. Persamaan GDD menentukan akumulasi panas; persamaan intersepsi dan RUE menghubungkan radiasi yang diserap dengan biomassa potensial; WDF menurunkan biomassa potensial saat terjadi cekaman air; persamaan terakhir mengonversi bobot umbi kering menjadi bobot basah berdasarkan kadar air. Nilai parameter pada sidebar dapat mengubah hasil simulasi.")
+
     st.markdown('<div class="section-title">Dokumentasi parameter dan asumsi model</div>',unsafe_allow_html=True)
     st.dataframe(parameter_table(p0,region),use_container_width=True,hide_index=True)
     st.markdown('#### Persamaan utama yang digunakan')
@@ -869,38 +1035,106 @@ with tabs[8]:
 st.divider()
 st.caption('Cassava Growth Lab · Port Python dari model pada app.R · Simpan hasil skenario hanya berlaku selama sesi aplikasi berjalan.')
 
-with st.expander('📚 Daftar pustaka · Rekap sementara', expanded=False):
-    provisional_refs = [
-        'Ajr dan Dwirani (2019)',
-        'Akinbile et al. (2019)',
-        'Azhar dan Mahmudy (2018)',
-        'Burns et al. (2010)',
-        'Carluccio et al. (2022)',
-        'Costa et al. (2021)',
-        'Darliandri et al. (2025)',
-        'De Souza et al. (2017)',
-        'Hardiani et al. (2024)',
-        'Howeler et al. (2020)',
-        'Jannah dan Sudarti (2021)',
-        'Li et al. (2017)',
-        'Li et al. (2025)',
-        'Pushpalatha dan Gangadharan (2020)',
-        'Rankine et al. (2021)',
-        'Rattalino Edreira et al. (2020)',
-        'Santana et al. (2017)',
-        'Sianturi dan Simbolon (2021)',
-    ]
-    st.markdown('\n'.join(f'- {item}' for item in provisional_refs))
+with st.expander('📚 Daftar pustaka · Laporan PBL Kelompok 2', expanded=False):
+    st.caption('Daftar pustaka ditranskripsikan dari laporan PBL Kelompok 2, bagian Daftar Pustaka (hlm. 36–42).')
+    report_refs = [
+        "Afiantoro F, Purwanti NH, Purnamasari I. 2025. Simulasi pola tanam (agroforestri dengan hortikultura) untuk meningkatkan produktivitas lahan dengan sistem permakultur. Hidroponik: Jurnal Ilmu Pertanian dan Teknologi dalam Ilmu Tanaman. 2(3):24–38. doi:10.62951/hidroponik.v2i2.425.",
+        "Adiele JG, Schut AGT, van den Beuken RPM, Ezui KS, Pypers P, et al. 2020. Towards closing cassava yield gap in West Africa: Agronomic efficiency and storage root yield responses to NPK fertilizers. Field Crops Research. 253:107820. doi:10.1016/j.fcr.2020.107820.",
+        "Allen RG, Pereira LS, Raes D, Smith M. 1998. Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements. Food and Agriculture Organization of the United Nations.",
+        "Ajr EQ, Dwirani F. 2019. Menentukan stasiun hujan dan curah hujan dengan metode polygon Thiessen daerah Kabupaten Lebak. Jurnal Lingkungan dan Sumberdaya Alam (JURNALIS). 2(2):139–146.",
+        "Alsepan G, Minobe S. 2020. Relations between interannual variability of regional-scale Indonesian precipitation and large-scale climate modes during 1960–2007. Journal of Climate. 33(12):5271–5291. doi:10.1175/JCLI-D-19-0811.1.",
+        "Alves AF, de Freitas CPO, Zanon AJ, Streck NA, Cardoso PdS, et al. 2024. Water excess and its effect on cassava growth and yield. Revista Ceres. 71:1–10. doi:10.1590/0034-737X2024710016.",
+        "Akinbile CO, Eze RC, Yusuf H, Ewulo BS, Olayanju A. 2019. Effect of some selected soil properties, moisture content, yield and consumptive water use on two cassava (TMS 0581 and TME 419) varieties. Journal of Agricultural Engineering. 50(4):166–172. doi:10.4081/jae.2019.919.",
+        "Akinwumiju AS, Adelodun AA, Orimoogunje OI. 2020. Agro-climato-edaphic zonation of Nigeria for a cassava cultivar using GIS-based analysis of data from 1961 to 2017. Scientific Reports. 10:1259. doi:10.1038/s41598-020-58280-4.",
+        "Annissa N, Impron. 2017. Model simulasi tanaman untuk menganalisis pengaruh jadwal tanam dan menduga produktivitas tanaman cabai merah di Kota Pagar Alam. Agromet. 31(2):80–88. doi:10.29244/j.agromet.31.2.80-88.",
+        "Anwar S, Santosa E, Purwono. 2023. Cassava growth and yield on ultisol of different soil organic carbon content and NPK fertilizer levels. Jurnal Agronomi Indonesia. 51(3):312–323. doi:10.24831/jai.v51i3.47806.",
+        "Azhar MI, Mahmudy WF. 2018. Prediksi curah hujan menggunakan metode adaptive neuro fuzzy inference system (ANFIS). Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer. 2(11):4932–4939.",
+        "Badan Pusat Statistik Kabupaten Banyumas. 2025. Kabupaten Banyumas dalam Angka 2025. Purwokerto: BPS Kabupaten Banyumas.",
+        "Badan Pusat Statistik Kabupaten Tapanuli Utara. 2025. Statistik Daerah Kabupaten Tapanuli Utara 2025. Tarutung: BPS Kabupaten Tapanuli Utara.",
+        "Barros JRAA, Silva EGF, dos Santos CB, Silva JdA, da Silva WO. 2023. Initial establishment of cassava plants with increasing temperature. Revista de Ciencias Agroveterinarias. 22(4):529–536. doi:10.5965/223811712242023529.",
+        "Carluccio AV, David LC, Claußen J, Sulley M, Adeoti SR, et al. 2022. Set up from the beginning: The origin and early development of cassava storage roots. Plant, Cell & Environment. 45(6):1779–1795. doi:10.1111/pce.14300.",
+        "Chiewchankaset P, Thaiprasit J, Kalapanulak S, Wojciechowski T, Boonjing P, et al. 2022. Effective metabolic carbon utilization and shoot-to-root partitioning modulate distinctive yield in high yielding cassava variety. Frontiers in Plant Science. 13:832304. doi:10.3389/fpls.2022.832304.",
+        "Connor DJ. 2019. An experimentally calibrated model of photosynthesis, assimilate partitioning and tuber yield in cassava in response to water supply to assist crop management and improvement. Field Crops Research. 242:107606. doi:10.1016/j.fcr.2019.107606.",
+        "Costa AG, Souza LS, Xavier FAS, Cova AMW, Silva EF, Bonfim MR. 2021. Characterization of soils cultivated with cassava under different managements. Revista Brasileira de Engenharia Agrícola e Ambiental. 25(11):764–771. doi:10.1590/1807-1929/agriambi.v25n11p764-771.",
+        "Darliandri, Darmadi, Chairunnisak A, Sawab H, Adisalamun, et al. 2025. Estimasi suhu permukaan dan suhu udara di Kota Sabang, Aceh, Indonesia. Jurnal Pengabdian Aceh. 5(2):83–90.",
+        "Dinas Komunikasi dan Informatika Kabupaten Banyumas. 2025. Data dan Informasi Kabupaten Banyumas 2025. Volume ke-9. Purwokerto: Diskominfo Kabupaten Banyumas.",
+        "De Souza AP, Massenburg LN, Jaiswal D, Cheng S, Shekar R, Long SP. 2017. Rooting for cassava: Insights into photosynthesis and associated physiology as a route to improve yield potential. New Phytologist. 213(1):50–65. doi:10.1111/nph.14250.",
+        "Eludire OO, Faloye OT, Alatise M, Ajayi AE, Oguntunde P, et al. 2025. Evaluation of evapotranspiration prediction for cassava crop using artificial neural network models and empirical models over Cross River Basin in Nigeria. Water. 17:87. doi:10.3390/w17010087.",
+        "Felber R, Stoeckli S, Calanca P. 2018. Generic calibration of a simple model of diurnal temperature variations for spatial analysis of accumulated degree-days. International Journal of Biometeorology. 62:621–630. doi:10.1007/s00484-017-1471-5.",
+        "Figueiredo PG, Bicudo SJ, Chen S, Fernandes AM, Tanamati FY, Djabou-Fondjo ASM. 2017. Effects of tillage options on soil physical properties and cassava-dry-matter partitioning. Field Crops Research. 240:191–198. doi:10.1016/j.fcr.2016.11.012.",
+        "Filho JSS, Oliveira ICM, Pastina MM, Campos MS, Oliveira EJ. 2024. Genotype × environment interaction in cassava multi-environment trials via analytic factor. PLoS ONE. 19(12). doi:10.1371/journal.pone.0315370.",
+        "Gavasso-Rita YL, Papalexiou SM, Li Y, Elshorbagy A, Li Z, et al. 2023. Crop models and their use in assessing crop production and food security: A review. Food and Energy Security. 13(1):e503. doi:10.1002/fes3.503.",
+        "Gijzen H, Veltkamp HJ, Goudriaan J, de Bruijn GH. 1990. Simulation of dry matter production and distribution in cassava (Manihot esculenta Crantz). Netherlands Journal of Agricultural Science. 38:159–173.",
+        "Gili OR, Suwarto, Hartono A, Hediyeni Y. 2025. Biomass partitioning of cassava (Manihot esculenta Crantz) at various doses of nitrogen fertilization. Journal of Tropical Crop Science. 12(1):10–17. doi:10.29244/jtcs.12.01.10-17.",
+        "Hardiani S, Suwarto, Hapsari DP. 2024. Pertumbuhan varietas ubi kayu (Manihot esculenta Crantz) pada perlakuan irigasi simulasi kondisi bulan kering. Buletin Agrohorti. 12(2):216–226. doi:10.29244/agrob.v12i2.51536.",
+        "Hernia R, Wicaksono A, Wibowo A, Damayanti A. 2026. Modelling land use land cover change in Banyumas Regency using remote sensing data for tourism policy evaluation. Jurnal Geografi Lingkungan Tropik. 9(2):3. doi:10.7454/jglitrop.v9i2.204.",
+        "Ipadeola OA, Babalola A, Abdullahi KF. 2026. GIS-based multi criteria land suitability assessment for cassava cultivation in Kwara State, Nigeria. Journal of Agriculture and Plant Sciences. 24(1):51–65. doi:10.46763/JAPS2624151i.",
+        "Iqbal M, Kamal MR, Mohd Fazly M, Che Man H, Wayayok A. 2020. HYDRUS-1D simulation of soil water dynamics for sweet corn under tropical rainfed condition. Applied Sciences. 10(4):1219. doi:10.3390/app10041219.",
+        "Ittipong P, Banterng P, Vorasoot N, Jogloy S, Theerakulpisut P, et al. 2025. Morpho-physiological traits and yield quality for cassava genotypes planted under drought during canopy establishment. PeerJ. 13. doi:10.7717/peerj.20440.",
+        "Keramitsoglou I, Sismanidis P, Sykioti O, Pisinaras V, Tsakmakis I, et al. 2023. Sense-GDD: A satellite-derived temperature monitoring service to provide growing degree days. Agriculture. 13(5):1108. doi:10.3390/agriculture13051108.",
+        "Kwakye J, Kumi N, Prempeh NA, Mensah C. 2025. Climate variability and agricultural productivity: A time-series regression analysis of cassava, yam, and maize yields in Wenchi, Ghana. European Journal of Sustainable Development Research. 9(4). doi:10.29333/ejosdr/16625.",
+        "Lawrence D, Fisher R, Koven C, Oleson K, Swenson S, Vertenstein M. 2018. Technical description of version 5.0 of the Community Land Model (CLM). National Center for Atmospheric Research.",
+        "Li S, Cui Y, Zhou Y, Luo Z, Liu J, Zhao M. 2017. The industrial applications of cassava: Current status, opportunities and prospects. Journal of the Science of Food and Agriculture. 97(8):2282–2290. doi:10.1002/jsfa.8287.",
+        "Li Y, Li K, Liu X, Zhang Z, Gao Z, et al. 2025. Spatiotemporal evaluation of soil water resources and coupling of crop water demand under dryland conditions. Agriculture. 15(13):1442. doi:10.3390/agriculture15131442.",
+        "Mahakosee S, Jogloy S, Vorasoot N, Theerakulpisut P, Banterng P, Kesmala T, Holbrook C, Kvien C. 2019. Seasonal variations in canopy size and yield of Rayong 9 cassava genotype under rainfed and irrigated conditions. Agronomy. 9(7):362. doi:10.3390/agronomy9070362.",
+        "Mahakosee S, Jogloy S, Vorasoot N, Theerakulpisut P, Holbrook CC, et al. 2020. Seasonal variations in canopy size, light penetration and photosynthesis of three cassava genotypes with different canopy architectures. Agronomy. 10(10):1554. doi:10.3390/agronomy10101554.",
+        "Mahakosee S, Jogloy S, Vorasoot N, Theerakulpisut P, Toomsan B, et al. 2022. Light interception and radiation use efficiency of three cassava genotypes with different plant types and seasonal variations. Agronomy. 12(11):2888. doi:10.3390/agronomy12112888.",
+        "Marta AD, Eitzinger J, Kersebaum KC, Todorovic M, Altobelli F. 2018. Assessment and monitoring of crop water use and productivity in response to climate change. The Journal of Agricultural Science. 156(5):575–576. doi:10.1017/S002185961800076X.",
+        "Mendoza V, Pazos M, Garduño R. 2021. Thermodynamics of climate change between cloud cover, atmospheric temperature and humidity. Scientific Reports. 11:21244. doi:10.1038/s41598-021-00555-5.",
+        "Moreno-Cadena PL, Hoogenboom G, Fisher MJ, Ramirez-Villegas J, Prager SD, et al. 2020. Importance of genetic parameters and uncertainty of Mahinot, a new mechanistic cassava simulation model. European Journal of Agronomy. 115:126031. doi:10.1016/j.eja.2020.126031.",
+        "Moreno-Cadena P, Hoogenboom G, Cock JH, Ramirez-Villegas J, Pypers P, et al. 2021. Modeling growth, development and yield of cassava: A review. Field Crops Research. 26:108140.",
+        "Moreto VB, Aparecido LEO, Rolim GS, Moraes JRSC. 2018. Agrometeorological models for estimating sweet cassava yield. Pesquisa Agropecuária Tropical. 48(1). doi:10.1590/1983-40632018v4850451.",
+        "Nungula EZ, Massawe BJ, Chappa LR, Nhunda DM, Seleiman MF, et al. 2024. Multicriteria land suitability assessment for cassava and bean production using integration of GIS and AHP. Cogent Food & Agriculture. 10(1):2333316. doi:10.1080/23311932.2024.2333316.",
+        "Okoma PM, Kayondo SI, Rabbi IY, Moreno-Cadena PL, Hoogenboom G, et al. 2025. Evaluating a cassava crop growth model by optimizing genotype-specific parameters using multienvironment trial breeding data. Frontiers in Plant Science. 16. doi:10.3389/fpls.2025.1535058.",
+        "Pane TC, Syaifullah AN, Salsabillah. 2024. Evaluating climate factors affecting cassava production in North Sumatera, Indonesia. IOP Conference Series: Earth and Environmental Science. 1413. doi:10.1088/1755-1315/1431/1/012109.",
+        "Paredes P, Urrea RL, Romero AM, Petry M, Cameira MdR, et al. 2025. Estimating the lengths of crop growth stages to define the crop coefficient curves using growing degree days (GDD): Application of the revised FAO56 guidelines. Agricultural Water Management. 319:109758. doi:10.1016/j.agwat.2025.109758.",
+        "Pasley H, Brown H, Holzworth D, Whish J, Bell L, et al. 2023. How to build a crop model: A review. Agronomy for Sustainable Development. 43:2. doi:10.1007/s13593-022-00854-9.",
+        "Pasquel D, Roux S, Richetti J, Cammarano D, Tisseyre B, et al. 2022. A review of methods to evaluate crop model performance at multiple and changing spatial scales. Precision Agriculture. 23:1489–1513. doi:10.1007/s11119-022-09885-4.",
+        "Pereira LS, Allen RG, Paredes P, López-Urrea R, Raes D, Smith M, Kilic A, Salman M. 2025. Crop evapotranspiration: Guidelines for Computing Crop Water Requirements. 2nd edition, revised 2025. Food and Agriculture Organization of the United Nations.",
+        "Pereira LFM, Zanetti S, Silva MDA. 2018. Water relations of cassava cultivated under water-deficit levels. Acta Physiologiae Plantarum. 40(13). doi:10.1007/s11738-017-2590-7.",
+        "Phanthanong P, Promnikorn K, Kongsil Pasajee, Kraichak E, Jenweerawat S, et al. 2025. Variety-specific responses to climatic and edaphic factors in cassava productivity. Frontiers in Agronomy. 7:1476033. doi:10.3389/fagro.2025.1476033.",
+        "Phoncharoen P, Banterng P, Vorasoot N, Jogloy S, Theerakulpisut P, Hoogenboom G. 2019. Growth rates and yields of cassava at different planting dates in a tropical savanna climate. Scientia Agricola. 76(5):376–388. doi:10.1590/1678-992x-2017-0413.",
+        "Phuntupan K, Banterng P. 2017. Physiological determinants of storage root yield in three cassava genotypes under different nitrogen supply. The Journal of Agricultural Science. 155(6):978–992. doi:10.1017/S0021859617000053.",
+        "Pipatsitee P, Eiumnoh A, Preseartkul P, Taota K, Kongpugdee S, et al. 2018. Application of infrared thermography to assess cassava physiology under water deficit condition. Plant Production Science. 21(4):398–406. doi:10.1080/1343943X.2018.1530943.",
+        "Pushpalatha R, Shiny R, Govindan Kutty, Byju G. 2021. Sensitivity analysis of WOFOST for yield simulation of cassava over the major growing areas of India. Indian Journal of Agrometeorology. 23(4):375–380. doi:10.54386/jam.v23i4.140.",
+        "Rankine D, Cohen J, Murray F, Moreno-Cadena P, Hoogenboom G, Campbell J, Taylor M, Stephenson T. 2021. Evaluation of DSSAT-MANIHOT-Cassava model to determine potential irrigation benefits for cassava in Jamaica. Agronomy Journal. Published online, 2021.",
+        "Rattalino Edreira JI, Mourtzinis S, Azzari G, Andrade JF, Conley SP, Lobell D, Specht JE, Grassini P. 2020. From sunlight to seed: Assessing limits to solar radiation capture and conversion in agro-ecosystems. Agricultural and Forest Meteorology. 280:107775. doi:10.1016/j.agrformet.2019.107775.",
+        "Santanoo S, Ittipong P, Vorasoot N, Jogloy S, Vongcharoen K, et al. 2026. Growth, antioxidant, and physiological response associated with tuber yield in cassava under irrigation and late-season drought conditions in a tropical savanna climate. Plants. 15(19). doi:10.3390/plants15193003.",
+        "Santanoo S, Vongcharoen K, Banterng P, Vorasoot N, Jogloy S, et al. 2020. Canopy structure and photosynthetic performance of irrigated cassava genotypes growing in different seasons in a tropical savanna climate. Agronomy. 10(12):2018. doi:10.3390/agronomy10122018.",
+        "Savva AP, Frenken K. 2001. Irrigation Manual: Planning, Development, Monitoring and Evaluation of Irrigated Agriculture with Farmer Participation. Volume III, Module 8. Food and Agriculture Organization of the United Nations.",
+        "Schoffel A, Lopes SJ, Koefender J, Lucio AD, Camera JN, et al. 2022. Adaptation of rapid multiplication method: Cassava stem and root yield at different spacings and transplanting seasons. Anais da Academia Brasileira de Ciências. 94(2):e20191273. doi:10.1590/0001-3765202220191273.",
+        "Sianturi RJ. 2023. Pemanfaatan informasi spasial SIG untuk menganalisis risiko tanah longsor di Kabupaten Tapanuli Utara. Jurnal Penelitian Geografi. 12(1):1–11. doi:10.23960/jpg.v12.i1.28293.",
+        "Silva RB, Teodoro I, Souza JLd, Junior RAF, Magalhães ID, et al. 2021. Physiological and productive aspects of cassava under different irrigation levels. Bragantia. 80. doi:10.1590/1678-4499.20200501.",
+        "Silva RB, Teodoro I, Souza JLD, Junior RAF, Santos MAF, et al. 2023. Water balance and technical-financial performance of irrigation in the cassava cultivation. Revista Ceres. 70(5). doi:10.1590/0034-737X202370050007.",
+        "Sismiani A, Rustendi I, Hudoyo CP. 2024. Analisis nilai parameter kuat geser tanah lempung organik akibat perubahan kadar air di sekitar underpass di Desa Kebocoran. Tecno. 25(1):53–62. doi:10.30595/techno.v25i1.17166.",
+        "Sonnewald U, Fernie AR. 2018. Next-generation strategies for understanding and influencing source-sink relations in crop plants. Current Opinion in Plant Biology. 43:63–70. doi:10.1016/j.pbi.2018.01.004.",
+        "Sutrisno J, Agustono, Fajarningsih RU, Khairiyakh R, Ulfa AN, et al. 2023. The impact of climate change on the production of cassava and sweet potato in Indonesia. IOP Conference Series: Earth and Environmental Science. 1180. doi:10.1088/1755-1315/1180/1/012038.",
+        "Sumarni E, Hadi TW, Subagyono K, Syahputra MR. 2020. Integrasi prediksi musim dengan model simulasi pertanian untuk penentuan waktu tanam padi. Jurnal Tanah dan Iklim. 42(2):99–110. doi:10.21082/jti.v42n2.2018.99-110.",
+        "Suwarto, Sulistyono E, Prastowo G. 2018. Respons agronomi tiga varietas ubi kayu pada berbagai tingkat kadar air tanah. Jurnal Ilmu Pertanian Indonesia. 23(1):44–51. doi:10.18343/jipi.23.1.44.",
+        "Tironi LF, Streck NA, Gubiani PI, Benedetti RP, Freitas CPO. 2017. SIMANIHOT: A process-based model for simulating growth, development and productivity of cassava. Engenharia Agrícola. 37(3):471–483. doi:10.1590/1809-4430-Eng.Agric.v37n3p471-483/2017.",
+        "Wokanubun A, Wattimena AY, Ririhena RE. 2020. Potensi dampak perubahan iklim terhadap produksi ubi kayu (Manihot esculenta Crantz) dan pendapatan petani di Desa Wain, Kecamatan Kei Kecil Timur, Kabupaten Maluku Tenggara. Jurnal Budidaya Pertanian. 16(2):206–214. doi:10.30598/jbdp.2020.16.2.206.",
+        "Zhou G, Wang Q. 2018. A new nonlinear method for calculating growing degree days. Scientific Reports. 8(1):10149. doi:10.1038/s41598-018-28392-z."
+]
+    for i, reference in enumerate(report_refs, start=1):
+        st.markdown(f'{i}. {reference}')
 
 
 # ---------- Kalibrasi dan validasi model ----------
 with tabs[9]:
+    with st.expander("ℹ️ Cara membaca kalibrasi dan validasi", expanded=True):
+        st.markdown("**Kalibrasi** mencari nilai parameter terpilih yang meminimalkan fungsi galat terhadap data observasi pada periode 2010–2015. **Validasi** menguji parameter hasil kalibrasi pada periode 2016–2018 tanpa penyetelan ulang. RMSE/MAE menunjukkan besar galat dalam ton/ha; RRMSE/MAPE menyatakan galat relatif; Bias positif berarti simulasi cenderung lebih tinggi dari observasi. R², NSE, dan indeks Willmott (d) memberi sudut pandang tambahan tentang kesesuaian. Interpretasi metrik perlu mempertimbangkan jumlah tahun observasi dan keterbatasan data.")
+
     st.markdown('<div class="section-title">Kalibrasi dan validasi produktivitas singkong</div>', unsafe_allow_html=True)
     st.markdown("""<div class="note"><b>Periode evaluasi:</b> kalibrasi 2010–2015 dan validasi 2016–2018. Data cuaca harian tersedia sebagai masukan model, sedangkan perbandingan dengan observasi hanya dilakukan pada tahun yang memiliki data produktivitas. Satuan produktivitas adalah <b>ton/ha</b>.</div>""", unsafe_allow_html=True)
     st.write('Kalibrasi mencari kombinasi parameter tanaman yang paling sesuai dengan produktivitas observasi. Parameter tanah dan parameter model lainnya dipertahankan pada nilai dasar; hanya lima parameter tanaman yang ditetapkan sebagai kandidat kalibrasi.')
 
-    # Data cuaca otomatis untuk dua wilayah studi; wilayah lain memakai unggahan pengguna.
+    # Data cuaca dan produktivitas bawaan dimuat otomatis dari folder project.
     st.markdown('#### 1. Sumber data cuaca dan produktivitas')
+    if not PRODUCTIVITY_FILE.exists():
+        st.warning(
+            'File `Produktivitas_Singkong.xlsx` belum ditemukan. Letakkan file tersebut '
+            'sejajar dengan `appv7.py` dan `model.py` agar data produktivitas dapat dimuat otomatis.'
+        )
     cal_weather = None
     cal_weather_source = ''
     if region in WEATHER_FILES:
@@ -927,7 +1161,11 @@ with tabs[9]:
             cal_weather = None
             st.error(f'Data cuaca unggahan tidak dapat dibaca: {exc}')
 
-    obs_upload = st.file_uploader('Unggah data produktivitas observasi', type=['xlsx','xls','csv'], key='kv_obs_upload', help='Gunakan kolom Tahun dan kolom produktivitas wilayah. Satuan wajib ton/ha; nilai kosong dibiarkan kosong dan tidak dianggap nol.')
+    obs_upload = st.file_uploader(
+        'Ganti data produktivitas observasi (opsional)',
+        type=['xlsx','xls','csv'], key='kv_obs_upload',
+        help='Secara default dashboard membaca Produktivitas_Singkong.xlsx milik pengguna. Unggah file lain hanya jika ingin mengganti data untuk sesi ini. Gunakan kolom Tahun dan kolom produktivitas wilayah dalam ton/ha.'
+    )
     obs_error = None
     obs = pd.DataFrame(columns=['Tahun','Obs'])
     try:
@@ -978,7 +1216,14 @@ with tabs[9]:
     if obs_error:
         st.error(f'Data produktivitas: {obs_error}')
     else:
-        st.success(f'Data produktivitas dimuat: {obs_source_label}.')
+        st.success(f'Data produktivitas berhasil dimuat otomatis/dari unggahan: {obs_source_label}.')
+        if obs_upload is None and region in ('Tapanuli Utara', 'Banyumas'):
+            st.caption(
+                'Sumber aktif: file produktivitas yang disediakan pengguna (`Produktivitas_Singkong.xlsx`). '
+                'Kolom wilayah dipilih otomatis mengikuti wilayah kajian di sidebar.'
+            )
+        elif obs_upload is not None:
+            st.caption('Sumber aktif: file pengganti yang diunggah pengguna pada sesi ini.')
         st.dataframe(obs, use_container_width=True, hide_index=True)
 
     cal_years = [y for y in range(2010,2016) if y in set(obs.Tahun.astype(int))] if len(obs) else []
@@ -1200,8 +1445,10 @@ with tabs[9]:
             ev['Galat (ton/ha)'] = ev.Sim-ev.Obs
             ev['Galat (%)'] = 100*(ev.Sim-ev.Obs)/ev.Obs
             st.markdown('**Perbandingan produktivitas kalibrasi**')
+            st.caption('Obs adalah produktivitas observasi, Sim adalah hasil model. Galat = Sim − Obs; galat positif berarti model melebihkan hasil, sedangkan galat negatif berarti model merendahkan hasil.')
             st.dataframe(ev,use_container_width=True,hide_index=True)
             st.dataframe(calculate_metrics(ev).round(4),use_container_width=True,hide_index=True)
+            st.caption('n = jumlah pasangan observasi-simulasi yang valid. RMSE dan MAE makin kecil makin baik; MAPE/RRMSE menunjukkan galat relatif. Bias mendekati nol menunjukkan tidak ada kecenderungan sistematis yang besar.')
             hist = pd.DataFrame({'Evaluasi':np.arange(1,len(cal_result['history'])+1),'Nilai objektif terbaik':cal_result['history']})
             with st.expander('Lihat proses konvergensi optimasi'):
                 st.plotly_chart(px.line(hist,x='Evaluasi',y='Nilai objektif terbaik',title='Konvergensi optimasi kalibrasi'),use_container_width=True,key='kv_cal_convergence')
@@ -1233,8 +1480,10 @@ with tabs[9]:
                 ve['Galat (ton/ha)'] = ve.Sim-ve.Obs
                 ve['Galat (%)'] = 100*(ve.Sim-ve.Obs)/ve.Obs
                 st.markdown('**Perbandingan produktivitas validasi**')
+                st.caption('Tabel membandingkan hasil model yang parameternya sudah dikalibrasi dengan observasi pada tahun validasi yang tidak dipakai untuk optimasi.')
                 st.dataframe(ve,use_container_width=True,hide_index=True)
                 st.dataframe(calculate_metrics(ve).round(4),use_container_width=True,hide_index=True)
+                st.caption('Metrik validasi menunjukkan kemampuan model pada data yang tidak digunakan untuk mencari parameter. Nilai metrik perlu dibaca bersama n dan rentang produktivitas observasi.')
                 m = calculate_metrics(ve).iloc[0]
                 mape = m['MAPE (%)']; rrmse = m['RRMSE (%)']
                 status = 'Baik (memenuhi)' if np.isfinite(mape) and np.isfinite(rrmse) and mape<20 and rrmse<20 else ('Cukup' if np.isfinite(mape) and np.isfinite(rrmse) and mape<50 and rrmse<30 else 'Belum memadai')
